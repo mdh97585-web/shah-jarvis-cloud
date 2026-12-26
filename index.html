@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#071426"/>
+  <meta name="description" content="SHAH JARVIS CLOUD - Personal multi-agent AI workspace"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <title>SHAH JARVIS CLOUD</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">SJ</div><div><b>SHAH JARVIS</b><small>CLOUD AI SYSTEM</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-page="chat">✦ <span>AI Assistant</span></button>
+      <button class="nav" data-page="agents">◈ <span>AI Agents</span></button>
+      <button class="nav" data-page="tasks">▤ <span>My Tasks</span></button>
+      <button class="nav" data-page="business">▣ <span>Business Hub</span></button>
+      <div class="side-bottom">
+        <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+        <div class="connection"><i id="connectionDot"></i><span id="connectionText">Demo mode</span></div>
+        <small class="version">SHAH JARVIS • v1.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><small class="eyebrow">YOUR INTELLIGENT WORKSPACE</small><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="cloud-pill">● CLOUD AI</span><div class="avatar">SJ</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome panel">
+          <div><span class="eyebrow">WELCOME BACK</span><h2>Your AI command center.</h2><p>One workspace. Multiple agents. Your goals, organized.</p><button class="primary" data-goto="chat">Start a conversation ↗</button></div>
+          <div class="orb-wrap"><div class="orb">SJ</div><span>JARVIS ONLINE</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat panel"><span>ACTIVE AGENTS</span><b id="activeCount">8</b><small>Ready to assist</small></div>
+          <div class="stat panel"><span>OPEN TASKS</span><b id="taskCount">0</b><small>Your task workspace</small></div>
+          <div class="stat panel"><span>COMPLETED</span><b id="doneCount">0</b><small>Tasks completed</small></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">YOUR TEAM</span><h2>AI Agents</h2></div><button class="text-btn" data-goto="agents">View all →</button></div>
+        <div class="agent-grid" id="homeAgents"></div>
+        <div class="section-head"><div><span class="eyebrow">STAY ORGANIZED</span><h2>Recent tasks</h2></div><button class="text-btn" data-goto="tasks">Open tasks →</button></div>
+        <div class="panel task-list" id="recentTasks"><p class="muted">No tasks yet. Assign your first task to an agent.</p></div>
+      </section>
+
+      <section class="page" id="page-chat">
+        <div class="chat-layout panel">
+          <div class="chat-head"><div class="avatar">SJ</div><div><b>JARVIS — Main Assistant</b><small>Ask, plan, create and manage</small></div><span class="online">● ONLINE</span></div>
+          <div class="chat-messages" id="messages"><div class="bubble assistant"><b>JARVIS</b><p>Assalamu Alaikum! I am SHAH JARVIS. What would you like me to help you with today?</p></div></div>
+          <div class="quick-prompts"><button data-prompt="Create a business growth plan for Taj Fruits Hub">Business growth plan</button><button data-prompt="Help me organize today's tasks">Organize my tasks</button><button data-prompt="Explain how my AI agents work">Explain my agents</button></div>
+          <form id="chatForm" class="chat-input"><button type="button" id="micBtn" title="Voice input">🎙</button><input id="chatInput" placeholder="Message SHAH JARVIS..." autocomplete="off"/><button class="send" type="submit">➤</button></form>
+          <small class="muted chat-note" id="chatStatus">Demo replies are enabled. Connect your AI backend in Settings to activate live AI.</small>
+        </div>
+      </section>
+
+      <section class="page" id="page-agents">
+        <div class="section-head"><div><span class="eyebrow">YOUR DIGITAL TEAM</span><h2>All AI Agents</h2><p class="muted">Choose an agent and assign it a task.</p></div></div>
+        <div class="agent-grid" id="allAgents"></div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="section-head"><div><span class="eyebrow">TASK MANAGEMENT</span><h2>My Tasks</h2><p class="muted">Create tasks and track their progress.</p></div></div>
+        <form id="taskForm" class="panel task-form"><input id="taskTitle" placeholder="What needs to be done?" required/><select id="taskAgent"></select><button class="primary" type="submit">+ Add task</button></form>
+        <div class="panel task-list" id="allTasks"><p class="muted">No tasks yet.</p></div>
+      </section>
+
+      <section class="page" id="page-business">
+        <div class="section-head"><div><span class="eyebrow">BUSINESS WORKSPACE</span><h2>Business Hub</h2><p class="muted">A central place for your business operations.</p></div></div>
+        <div class="business-grid">
+          <div class="panel business-card"><span class="business-icon">🍎</span><h3>Taj Fruits Hub</h3><p>Sales, menu, customer service and delivery performance.</p><button class="outline" data-business-prompt="Prepare a sales improvement plan for Taj Fruits Hub.">Ask Business Agent</button></div>
+          <div class="panel business-card"><span class="business-icon">🥝</span><h3>MRS Fresh Fruits</h3><p>Retail operations, fruits display, dry fruits and branding.</p><button class="outline" data-business-prompt="Create a launch and marketing plan for MRS Fresh Fruits.">Ask Business Agent</button></div>
+        </div>
+        <div class="panel notice"><b>Integration status</b><p>Business data, Zomato, Swiggy and WhatsApp are not connected yet. Connect approved accounts and APIs before enabling automated actions.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-head"><div><span class="eyebrow">CONFIGURATION</span><h2>Settings</h2><p class="muted">Connect your cloud services. Never share secret keys in chat.</p></div></div>
+        <div class="panel settings-card">
+          <h3>Supabase connection</h3><label>Project URL<input id="supabaseUrl" placeholder="https://your-project.supabase.co"/></label>
+          <label>Publishable / anon key<input id="supabaseKey" placeholder="Supabase anon or publishable key" /></label>
+          <button class="primary" id="saveSupabase">Save connection</button><p class="muted" id="supabaseStatus">Not connected. App works in local demo mode.</p>
+        </div>
+        <div class="panel settings-card">
+          <h3>AI backend</h3><p class="muted">Add your deployed Cloudflare Worker URL. Keep your AI provider API key on the server, never in this app.</p>
+          <label>Worker endpoint<input id="workerUrl" placeholder="https://your-worker.workers.dev"/></label>
+          <button class="primary" id="saveWorker">Save backend</button><p class="muted" id="workerStatus">Demo assistant active.</p>
+        </div>
+        <div class="panel settings-card"><h3>Install app</h3><p class="muted">Open this website in Chrome, then use the browser menu → Install app / Add to Home screen.</p><button class="outline" id="installBtn">Install SHAH JARVIS</button></div>
+      </section>
+      <footer>SHAH JARVIS CLOUD <span>Built for your personal and business productivity</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
